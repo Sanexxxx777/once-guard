@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "once-guard"
+version = "0.1.0"
+description = "Claude Code Bash hooks: refuse to re-run a risky command whose last outcome is unknown"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "Aleksandr Shulgin" }]
+
+[project.scripts]
+once-guard = "once_guard.cli:main"
+
+[tool.setuptools]
+packages = ["once_guard"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

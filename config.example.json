@@ -1,0 +1,48 @@
+{
+  "stale_after_sec": 600,
+  "fail_closed": false,
+  "patterns": [
+    {
+      "name": "ssh-money-verb",
+      "regex": "\\bssh\\b(?:\\s+-[BbcDEeFIiJLlmOoPpQRSWw]\\s+\\S+|\\s+-(?![BbcDEeFIiJLlmOoPpQRSWw]\\s)\\S+)*\\s+(?P<key>\\S+(?:\\s+(?:\\d*>>?&?\\S*|&>\\S+|<\\S+))*\\s+(?!(?:'(?:tail|cat|less|grep|head|ls|journalctl|pm2 logs)\\b[^;&|'\"]*'|\"(?:tail|cat|less|grep|head|ls|journalctl|pm2 logs)\\b[^;&|'\"]*\"|(?:tail|cat|less|grep|head|ls|journalctl|pm2 logs)\\b[^;&|'\"]*)(?=\\s*(?:$|[|;&>]|\\d*>)))(?:'[^']*'|\"(?:[^\"\\\\]|\\\\.)*\"|(?!\\s+\\d*>)[^|;&>'\"]){0,120}?(?:\\b(?:transfer|withdraw|deposit|send)\\w*|(?:'[^']*?\\b(?:transfer|withdraw|deposit|send)\\w*[^']*'|\"(?:[^\"\\\\]|\\\\.)*?\\b(?:transfer|withdraw|deposit|send)\\w*(?:[^\"\\\\]|\\\\.)*\"))(?:'[^']*'|\"(?:[^\"\\\\]|\\\\.)*\"|(?!\\s+\\d*>)[^|;&>'\"]){0,300})",
+      "window_sec": 300,
+      "fail_is_clean": false
+    },
+    {
+      "name": "ssh-money-loose",
+      "regex": "\\A(?:(?!\\bssh\\b)[\\s\\S])*(?P<at>\\bssh\\b)(?=(?P<o>(?:\\s+-[BbcDEeFIiJLlmOoPpQRSWw]\\s+\\S+|\\s+-(?![BbcDEeFIiJLlmOoPpQRSWw]\\s)\\S+)*))(?P=o)\\s+\\S+\\s+(?!(?:'(?:tail|cat|less|grep|head|ls|journalctl|pm2 logs)\\b[^;&|'\"]*'|\"(?:tail|cat|less|grep|head|ls|journalctl|pm2 logs)\\b[^;&|'\"]*\"|(?:tail|cat|less|grep|head|ls|journalctl|pm2 logs)\\b[^;&|'\"]*)(?=\\s*(?:$|[|;&>]|\\d*>)))[\\s\\S]*?\\b(?:transfer|withdraw|deposit|send)\\w*",
+      "window_sec": 300,
+      "fail_is_clean": false
+    },
+    {
+      "name": "pm2-restart",
+      "regex": "\\bpm2\\s+(?:restart|reload)\\b",
+      "window_sec": 120,
+      "fail_is_clean": false
+    },
+    {
+      "name": "kubectl-mutate",
+      "regex": "\\bkubectl\\b(?:\\s+[^\\s|;&'\\\"]+){0,6}?\\s+(?:apply|delete)\\b",
+      "window_sec": 120,
+      "fail_is_clean": false
+    },
+    {
+      "name": "terraform-apply",
+      "regex": "\\bterraform\\b(?:\\s+[^\\s|;&'\\\"]+){0,6}?\\s+(?:apply|destroy)\\b",
+      "window_sec": 300,
+      "fail_is_clean": false
+    },
+    {
+      "name": "http-mutate",
+      "regex": "\\bcurl\\b(?=(?:'[^']*'|\"(?:[^\"\\\\]|\\\\.)*\"|(?!\\s+\\d*>)[^|;&>'\"]){0,120}?(?:\\s-[A-Za-z]*X[\\s=]*(?i:post|put|patch|delete)\\b|\\s--request[\\s=]*(?i:post|put|patch|delete)\\b|\\s(?:-[A-Za-z]*d|--data(?:-[a-z]+)*|--json|-F|--form|-T|--upload-file)(?![A-Za-z-])))",
+      "window_sec": 120,
+      "fail_is_clean": false
+    },
+    {
+      "name": "git-force-push",
+      "regex": "\\bgit\\b(?:\\s+[^\\s|;&'\\\"]+){0,6}?\\s+push\\b(?:'[^']*'|\"(?:[^\"\\\\]|\\\\.)*\"|(?!\\s+\\d*>)[^|;&>'\"]){0,80}?(?:\\s(?:-[A-Za-z]*f[A-Za-z]*|--force\\S*)(?=\\s|$)|\\s\\+\\S)",
+      "window_sec": 120,
+      "fail_is_clean": false
+    }
+  ]
+}
